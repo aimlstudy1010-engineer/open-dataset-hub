@@ -1,0 +1,20 @@
+{
+  "name": "medical-qa",
+  "version": "1.0.0",
+  "author": "open-dataset-hub",
+  "license": "cc-by-4.0",
+  "task": "question-answering",
+  "language": "en",
+  "records": 4,
+  "schema": "qa",
+  "description": "Sample medical question-answering dataset for platform validation.",
+  "archive": "medical-qa-v1.zip",
+  "sha256": "84eab83152f4075235e074d8e95479f4061cec997a32b6b8ad6a13f401bbe038",
+  "size_bytes": 1869,
+  "splits": {
+    "test": 1,
+    "train": 2,
+    "validation": 1
+  },
+  "packaged_at": "2026-12-03T04:23:28.789372+00:00"
+}

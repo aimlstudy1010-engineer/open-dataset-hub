@@ -1,0 +1,50 @@
+name: Publish Dataset Release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "datasets/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate datasets
+        run: python scripts/validate.py
+
+      - name: Package datasets
+        run: python scripts/package.py --output-dir dist
+
+      - name: Build release manifests
+        id: release_meta
+        run: python scripts/release.py --dist-dir dist
+
+      - name: Publish GitHub Release
+        if: steps.release_meta.outputs.release_tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.release_meta.outputs.release_tag }}
+          name: Release ${{ steps.release_meta.outputs.release_tag }}
+          generate_release_notes: true
+          files: |
+            dist/*.zip
+            dist/*.sha256
+            dist/metadata.json
