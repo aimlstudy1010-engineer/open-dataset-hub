@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-dataset-hub/schemas/recommendation.schema.json",
+  "title": "Recommendation Interaction Record",
+  "description": "Schema for a single user-item interaction record (CSV or JSONL).",
+  "type": "object",
+  "required": ["user_id", "item_id", "rating", "timestamp"],
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier for the user."
+    },
+    "item_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier for the item/product."
+    },
+    "rating": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Explicit rating or implicit interaction score."
+    },
+    "timestamp": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ISO-8601 timestamp or Unix epoch string of the interaction."
+    },
+    "category": {
+      "type": "string",
+      "description": "Optional item category."
+    },
+    "event_type": {
+      "type": "string",
+      "enum": ["view", "click", "add_to_cart", "purchase", "rating"],
+      "description": "Optional interaction event type."
+    }
+  },
+  "additionalProperties": true
+}

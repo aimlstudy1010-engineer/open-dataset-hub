@@ -1,0 +1,11 @@
+user_id,item_id,rating,timestamp,category,event_type
+u-001,item-101,5.0,2026-11-01T10:15:00Z,electronics,purchase
+u-001,item-102,4.0,2026-11-01T10:20:00Z,electronics,rating
+u-002,item-101,4.5,2026-11-02T14:05:00Z,electronics,purchase
+u-002,item-203,3.0,2026-11-02T14:12:00Z,books,view
+u-003,item-203,5.0,2026-11-03T09:30:00Z,books,purchase
+u-003,item-305,4.0,2026-11-03T09:45:00Z,home,add_to_cart
+u-004,item-102,2.5,2026-11-04T16:00:00Z,electronics,click
+u-004,item-305,4.5,2026-11-04T16:18:00Z,home,purchase
+u-005,item-401,5.0,2026-11-05T11:10:00Z,sports,purchase
+u-005,item-101,3.5,2026-11-05T11:25:00Z,electronics,rating

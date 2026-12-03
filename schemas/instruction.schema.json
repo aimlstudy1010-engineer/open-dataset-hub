@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-dataset-hub/schemas/instruction.schema.json",
+  "title": "Instruction Tuning Record",
+  "description": "Schema for a single instruction-following JSONL record.",
+  "type": "object",
+  "required": ["id", "instruction", "output"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier for the record."
+    },
+    "instruction": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Task instruction for the model."
+    },
+    "input": {
+      "type": "string",
+      "description": "Optional input context for the instruction."
+    },
+    "output": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Expected model response."
+    },
+    "system": {
+      "type": "string",
+      "description": "Optional system prompt."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

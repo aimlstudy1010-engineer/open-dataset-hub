@@ -1,0 +1,10 @@
+name: product-recommendations
+version: 1.0.0
+author: open-dataset-hub
+license: cc-by-4.0
+task: recommendation
+format: csv
+language: en
+records: 16
+schema: recommendation
+description: Sample user-item interaction CSV dataset for recommendation systems.
