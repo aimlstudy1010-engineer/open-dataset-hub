@@ -1,0 +1,3 @@
+user_id,item_id,rating,timestamp,category,event_type
+u-001,item-101,5.0,2026-11-01T10:15:00Z,electronics,purchase
+u-002,item-203,3.0,2026-11-02T14:12:00Z,books,view

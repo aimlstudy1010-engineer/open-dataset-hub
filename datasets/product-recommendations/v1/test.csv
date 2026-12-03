@@ -1,0 +1,4 @@
+user_id,item_id,rating,timestamp,category,event_type
+u-002,item-305,4.0,2026-11-15T09:10:00Z,home,purchase
+u-004,item-401,5.0,2026-11-15T13:22:00Z,sports,purchase
+u-001,item-401,4.5,2026-11-16T17:40:00Z,sports,rating

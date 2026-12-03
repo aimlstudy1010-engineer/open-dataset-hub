@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-dataset-hub/schemas/metadata.schema.json",
+  "title": "Dataset Metadata",
+  "description": "Schema for dataset metadata.yaml files.",
+  "type": "object",
+  "required": ["name", "version", "author", "license", "task", "language", "records"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task": {
+      "type": "string",
+      "enum": ["question-answering", "instruction-tuning", "chat", "reasoning", "code", "recommendation", "other"]
+    },
+    "language": {
+      "type": ["string", "array"]
+    },
+    "records": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "format": {
+      "type": "string",
+      "enum": ["jsonl", "csv"]
+    },
+    "description": {
+      "type": "string"
+    },
+    "schema": {
+      "type": "string",
+      "enum": ["qa", "instruction", "chat", "recommendation"]
+    },
+    "splits": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    }
+  },
+  "additionalProperties": true
+}

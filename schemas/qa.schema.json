@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-dataset-hub/schemas/qa.schema.json",
+  "title": "Question Answering Record",
+  "description": "Schema for a single question-answering JSONL record.",
+  "type": "object",
+  "required": ["id", "question", "answer"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier for the record."
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The question prompt."
+    },
+    "answer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The reference answer."
+    },
+    "context": {
+      "type": "string",
+      "description": "Optional supporting context or passage."
+    },
+    "options": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Optional multiple-choice options."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

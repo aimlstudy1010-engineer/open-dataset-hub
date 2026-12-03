@@ -1,0 +1,21 @@
+{
+  "name": "product-recommendations",
+  "version": "1.0.0",
+  "author": "open-dataset-hub",
+  "license": "cc-by-4.0",
+  "task": "recommendation",
+  "format": "csv",
+  "language": "en",
+  "records": 16,
+  "schema": "recommendation",
+  "description": "Sample user-item interaction CSV dataset for recommendation systems.",
+  "archive": "product-recommendations-v1.zip",
+  "sha256": "f231bb400aa3f7c85ec41848deca0cd006806472952af7b48f935082b28ad346",
+  "size_bytes": 2307,
+  "splits": {
+    "test": 3,
+    "train": 10,
+    "validation": 3
+  },
+  "packaged_at": "2026-12-03T04:23:28.808344+00:00"
+}
